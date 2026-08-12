@@ -1,0 +1,175 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 初體驗\n\n適合初學者的第一個範例",
+        "height": 432,
+        "width": 320,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -560,
+        -1248
+      ],
+      "typeVersion": 1,
+      "id": "a92ba522-7abf-4a67-885d-99ca7419eb86",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -464,
+        -1072
+      ],
+      "id": "876db3f2-92cb-4ffd-9537-ae85b727879e",
+      "name": "點我可以執行"
+    },
+    {
+      "parameters": {
+        "operation": "getAllPeople"
+      },
+      "type": "n8n-nodes-base.n8nTrainingCustomerDatastore",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        -1072
+      ],
+      "id": "e5dc175f-a3c2-4f0f-a7d4-9c9d7844adae",
+      "name": "Customer Datastore (n8n training)"
+    },
+    {
+      "parameters": {
+        "content": "## 取得虛假樣本數據\n",
+        "height": 400,
+        "width": 336
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -160,
+        -1264
+      ],
+      "typeVersion": 1,
+      "id": "2ef020bc-4980-4230-a2fa-8438eff8d60b",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f4477a83-c495-404d-b8e0-336a236dca44",
+              "name": "編號",
+              "value": "={{$json.id}}",
+              "type": "string"
+            },
+            {
+              "id": "feba0c70-9f6c-4508-9940-7d2205caecb4",
+              "name": "姓名",
+              "value": "={{$json.name}}",
+              "type": "string"
+            },
+            {
+              "id": "8798daa6-4940-4e36-9b4f-c2ca6e9b3b3d",
+              "name": "郵件",
+              "value": "={{ $json.email }}",
+              "type": "string"
+            },
+            {
+              "id": "6bec2678-e5e4-4e6f-b011-f5af9655aaff",
+              "name": "=註解",
+              "value": "={{ $json.notes }}",
+              "type": "string"
+            },
+            {
+              "id": "a7478139-f6f5-41c5-b6b7-7d7cb138028c",
+              "name": "建立時間",
+              "value": "={{ $json.created }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        272,
+        -1072
+      ],
+      "id": "6b458d6f-f7ae-469c-bbd3-35c73a2f6b52",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "content": "## 提取資料並準備好供下一節點使用\n",
+        "height": 464,
+        "width": 336,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        224,
+        -1264
+      ],
+      "typeVersion": 1,
+      "id": "7fbe0c42-282b-4ce8-977b-75834c784c49",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "customerId": "客戶資料",
+        "message": "=客戶資訊:\n編號: {{$json.編號}}\n姓名: {{ $json.姓名}}\n郵件: {{ $json.郵件 }}\n註解: {{ $json.註解 }}\n建立時間: {{ $json.建立時間 }}"
+      },
+      "type": "n8n-nodes-base.n8nTrainingCustomerMessenger",
+      "typeVersion": 1,
+      "position": [
+        656,
+        -1072
+      ],
+      "id": "24d554a9-56c3-47c2-a44c-0925659bb2b8",
+      "name": "Customer Messenger (n8n training)"
+    }
+  ],
+  "connections": {
+    "點我可以執行": {
+      "main": [
+        [
+          {
+            "node": "Customer Datastore (n8n training)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Customer Datastore (n8n training)": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Customer Messenger (n8n training)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "instanceId": "b624619ee2ab76efdb50ec3d9db6d5a7b48a29e6e8549c3b681a12eab9e24201"
+  }
+}

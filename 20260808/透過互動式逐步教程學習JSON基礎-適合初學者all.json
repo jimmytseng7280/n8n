@@ -1,0 +1,342 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 教學 - 什麼是 JSON？\n\n歡迎！本工作流程將教您 JSON 的基礎知識，JSON 是應用程式和 n8n 節點用來交換資訊的語言。\n\n[參考影片](https://youtu.be/PAmgrwYnzWs?si=OEoVkG7b2zED7jRC)\n\n**什麼是 JSON？ **\n\n想像一張聯絡人卡片：\n\n- **姓名：** John Doe\n\n- **年齡：** 30\n\n- **是否有子女：** 是\n\n- **電話號碼：** [\"555-1234\", \"555-5678\"]\n\nJSON 只是將這些資訊以電腦能夠完全理解的方式記錄下來。\n\n**如何使用本教學：**\n\n1. 點選**「執行工作流程」**按鈕。\n\n2. 按順序逐一點擊每個節點。\n\n3. 查看右側面板中節點的輸出，並閱讀相關的便箋以了解正在發生的事情。",
+        "height": 832,
+        "width": 460,
+        "color": "#46A076"
+      },
+      "id": "bb00b8a8-6e6f-4189-b426-280d0e0f37c9",
+      "cid": "Ikx1Y2FzIFBleXJpbiI",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "creator": "Lucas Peyrin",
+      "position": [
+        1952,
+        2992
+      ],
+      "typeVersion": 1,
+      "notes": "© 2025 Lucas Peyrin"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        2128,
+        3664
+      ],
+      "id": "22dc8ec3-80df-4a55-91a6-4e8fa6ed31cc",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e0158ea6-5535-4cc9-8a33-e79720fa84e9",
+              "name": "key",
+              "value": "value",
+              "type": "string"
+            },
+            {
+              "id": "7d869853-e484-4f54-9619-783f408c5ba4",
+              "name": "another_key",
+              "value": "another_value",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        2352,
+        3664
+      ],
+      "id": "c5e82df1-9003-4099-90f4-8ff635c5cf14",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8ccfcea5-2939-4c27-acfb-61367926e1e8",
+              "name": "json_example_string",
+              "value": "這是簡單的字串",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        2576,
+        3664
+      ],
+      "id": "8914cc8f-45e4-4d10-badf-da6b36920af9",
+      "name": "字串資料類型"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "459e0058-acb2-438b-b1b8-4d7ce0dca3c8",
+              "name": "json_example_integer",
+              "value": 10,
+              "type": "number"
+            },
+            {
+              "id": "1a530de3-e65a-4704-a165-a38b79f04d67",
+              "name": "json_example_float",
+              "value": 12.5,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        2800,
+        3664
+      ],
+      "id": "b44a8880-9ae3-4142-9964-bf04e9647777",
+      "name": "數值資料類型"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a34f900c-75cd-431d-a566-7574d5eddb0f",
+              "name": "json_example_boolean",
+              "value": true,
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        3024,
+        3664
+      ],
+      "id": "9917c9c5-e3e5-41b2-a833-e68137b25963",
+      "name": "布林資料類型"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2b84ea69-4963-4537-9b18-968c9e82c589",
+              "name": "json_example_null",
+              "value": "null",
+              "type": "object"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        3248,
+        3664
+      ],
+      "id": "f32c5efc-37c3-4545-9b4c-e7987c1762db",
+      "name": "Null資料類型"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1b0f63f4-aa87-40d1-a514-246f75cd3e31",
+              "name": "json_example_array",
+              "value": "[\"first element\", 2, false, null]",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        3472,
+        3664
+      ],
+      "id": "33e4b101-5718-429c-aa9c-500cab655f42",
+      "name": "array陣列資料類型"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d7c047e9-78ab-4aa6-9463-04e80d0ff431",
+              "name": "tw",
+              "value": "={{ $json.json_example_object.tw }}",
+              "type": "string"
+            },
+            {
+              "id": "b7f058ba-3670-43ce-a4f3-5d00644de17a",
+              "name": "jp",
+              "value": "={{ $json.json_example_object.jp }}",
+              "type": "string"
+            },
+            {
+              "id": "1e1722d2-145e-460e-bfc3-ee638e545384",
+              "name": "json_example_integer",
+              "value": "={{ $('數值資料類型').item.json.json_example_integer }}",
+              "type": "number"
+            },
+            {
+              "id": "06026e6e-c2a4-42ac-a512-7e30874d946c",
+              "name": "json_example_float",
+              "value": "={{ $('數值資料類型').item.json.json_example_float }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        3920,
+        3664
+      ],
+      "id": "a52f7a5f-ea3c-4315-8747-390047862821",
+      "name": "輕鬆取"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7395ec9e-8dbd-42a8-b0e1-70757f326af3",
+              "name": "json_example_object",
+              "value": "{\n\"tw\":\"Taiwan\",\n\"jp\": \"Japan\"\n}",
+              "type": "object"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        3696,
+        3664
+      ],
+      "id": "f92927e0-ca3b-45ee-900d-cf5814d580f3",
+      "name": "物件資料型別"
+    }
+  ],
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "字串資料類型",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "字串資料類型": {
+      "main": [
+        [
+          {
+            "node": "數值資料類型",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "數值資料類型": {
+      "main": [
+        [
+          {
+            "node": "布林資料類型",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "布林資料類型": {
+      "main": [
+        [
+          {
+            "node": "Null資料類型",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Null資料類型": {
+      "main": [
+        [
+          {
+            "node": "array陣列資料類型",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "array陣列資料類型": {
+      "main": [
+        [
+          {
+            "node": "物件資料型別",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "物件資料型別": {
+      "main": [
+        [
+          {
+            "node": "輕鬆取",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "instanceId": "399a93fd31fcdda3447128c4e62a39c2dcec9cb98cb8bfc339ebb27895bbb829"
+  }
+}
